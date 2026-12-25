@@ -55,6 +55,7 @@ export default function App() {
       <span className="object-name">{item.name}</span>
       {pinned.includes(item.id) && <Pin className="pin" size={10}/>}
     </button>
+  }
   const filteredItems = items.filter(x=>x.name.toLowerCase().includes(search.toLowerCase()))
   return <main className={'desktop theme-' + theme.toLowerCase()}>
     <div className="wallpaper-glow"/>
