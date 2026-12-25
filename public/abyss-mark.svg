@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+<defs><linearGradient id="g" x1="25" y1="180" x2="180" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#5520C9"/><stop offset=".48" stop-color="#A46BFF"/><stop offset="1" stop-color="#E5D2FF"/></linearGradient><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#glow)" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"><path d="M25 184 110 35 148 101 109 168" opacity=".96"/><path d="m109 168 39-67 47 83" opacity=".96"/></g>
+<path d="M25 184 110 35 148 101 109 168" stroke="#E8D8FF" stroke-opacity=".9" stroke-width="1.5"/><path d="m109 168 39-67 47 83" stroke="#D7BCFF" stroke-opacity=".9" stroke-width="1.5"/>
+<text x="91" y="130" transform="rotate(-60 91 130)" fill="#A987E8" fill-opacity=".72" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">ABYSS</text>
+</svg>
