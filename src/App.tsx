@@ -33,25 +33,50 @@ export default function App() {
     const item: Item = {id, name:'New folder', kind:'folder', detail:'Новая папка · локальный прототип', icon:Folder}
     setItems(p=>[...p,item]); setActive(item)
   }
-  const LiveFolderIcon = ({variant=0}:{variant?:number}) => <svg className="live-folder-art" viewBox="0 0 96 78" aria-hidden="true">
-    <defs>
-      <linearGradient id="folderBlue" x1="20" y1="8" x2="72" y2="75" gradientUnits="userSpaceOnUse"><stop stopColor="#20B8FF"/><stop offset=".48" stopColor="#087EF2"/><stop offset="1" stopColor="#0754D9"/></linearGradient>
-      <linearGradient id="folderBack" x1="15" y1="2" x2="76" y2="30" gradientUnits="userSpaceOnUse"><stop stopColor="#EAF8FF"/><stop offset=".3" stopColor="#9EDBFF"/><stop offset="1" stopColor="#087BEA"/></linearGradient>
-      <linearGradient id="folderShine" x1="12" y1="12" x2="72" y2="44" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFFFF" stopOpacity=".78"/><stop offset="1" stopColor="#FFFFFF" stopOpacity="0"/></linearGradient>
-      <filter id="folderShadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="2.2"/></filter>
-    </defs>
-    <ellipse cx="48" cy="72" rx="34" ry="4" fill="#000" opacity=".22" filter="url(#folderShadow)"/>
-    {variant===1 && <path d="M12 25V17Q12 10 20 10H38L46 17H76Q84 17 84 25V34H12Z" fill="url(#folderBack)" stroke="#B8E9FF" strokeWidth="1.2"/>}
-    {variant===2 && <path d="M11 25V16Q11 9 19 9H40L48 16H78Q85 16 85 24V32H11Z" fill="url(#folderBack)" stroke="#B8E9FF" strokeWidth="1.2"/>}
-    <path d="M8 28Q8 19 17 19H36L44 25H79Q88 25 88 34V61Q88 70 78 71H18Q8 71 8 61Z" fill="url(#folderBlue)" stroke="#53C7FF" strokeOpacity=".8" strokeWidth="1.2"/>
-    <path d="M9 35Q9 27 18 27H78Q86 27 87 36L85 44Q81 49 71 49H22Q12 49 9 42Z" fill="url(#folderShine)" opacity=".55"/>
-    <path d="M14 30Q17 23 25 23H39" stroke="#E9F9FF" strokeOpacity=".72" strokeWidth="2" strokeLinecap="round"/>
-    {variant===1 && <path d="M15 22 24 15H42L50 22" fill="none" stroke="#DDF5FF" strokeWidth="2" opacity=".85"/>}
-  </svg>
+  const GlossyObjectIcon = ({kind}:{kind:Item['kind']}) => {
+    const folder = kind === 'folder'
+    return <svg className="glossy-object-art" viewBox="0 0 96 78" aria-hidden="true">
+      <defs>
+        <linearGradient id="emeraldBody" x1="18" y1="5" x2="76" y2="75" gradientUnits="userSpaceOnUse"><stop stopColor="#8BFFD0"/><stop offset=".34" stopColor="#12C987"/><stop offset=".72" stopColor="#008B62"/><stop offset="1" stopColor="#005B48"/></linearGradient>
+        <linearGradient id="emeraldBack" x1="15" y1="2" x2="76" y2="30" gradientUnits="userSpaceOnUse"><stop stopColor="#E7FFF5"/><stop offset=".32" stopColor="#8EF4C7"/><stop offset="1" stopColor="#07966B"/></linearGradient>
+        <linearGradient id="emeraldShine" x1="12" y1="10" x2="76" y2="48" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFFFF" stopOpacity=".82"/><stop offset="1" stopColor="#FFFFFF" stopOpacity="0"/></linearGradient>
+        <linearGradient id="screenGlow" x1="20" y1="12" x2="76" y2="54" gradientUnits="userSpaceOnUse"><stop stopColor="#D8FFF0"/><stop offset=".45" stopColor="#39DDA4"/><stop offset="1" stopColor="#08785D"/></linearGradient>
+        <filter id="emeraldShadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <ellipse cx="48" cy="72" rx="34" ry="4" fill="#000" opacity=".24" filter="url(#emeraldShadow)"/>
+      {folder ? <>
+        <path d="M12 25V17Q12 10 20 10H38L46 17H76Q84 17 84 25V34H12Z" fill="url(#emeraldBack)" stroke="#B8FFE2" strokeWidth="1.2"/>
+        <path d="M8 28Q8 19 17 19H36L44 25H79Q88 25 88 34V61Q88 70 78 71H18Q8 71 8 61Z" fill="url(#emeraldBody)" stroke="#8AFFD0" strokeOpacity=".9" strokeWidth="1.2"/>
+        <path d="M9 35Q9 27 18 27H78Q86 27 87 36L85 44Q81 49 71 49H22Q12 49 9 42Z" fill="url(#emeraldShine)" opacity=".55"/>
+        <path d="M14 30Q17 23 25 23H39" stroke="#F0FFF8" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
+      </> : kind === 'disk' ? <>
+        <path d="M17 16Q17 9 25 9H71Q79 9 79 17V61Q79 68 71 68H25Q17 68 17 60Z" fill="url(#emeraldBody)" stroke="#A0FFDA" strokeWidth="1.4"/>
+        <path d="M20 19Q20 12 28 12H68Q76 12 76 20V37H20Z" fill="url(#emeraldShine)" opacity=".5"/>
+        <path d="M24 49H72M27 56H63" stroke="#DFFFF1" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
+        <circle cx="69" cy="57" r="2.5" fill="#D9FFF0"/>
+      </> : kind === 'file' ? <>
+        <path d="M25 8H57L76 27V63Q76 70 68 70H27Q20 70 20 63V15Q20 8 25 8Z" fill="url(#emeraldBody)" stroke="#A0FFDA" strokeWidth="1.4"/>
+        <path d="M57 8V24Q57 28 62 28H76" fill="url(#emeraldBack)" stroke="#D5FFEC" strokeWidth="1.2"/>
+        <path d="M29 40H65M29 49H62M29 58H54" stroke="#E8FFF5" strokeOpacity=".8" strokeWidth="2.4" strokeLinecap="round"/>
+        <path d="M24 16Q24 12 29 12H49" stroke="#F0FFF8" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
+      </> : kind === 'app' ? <>
+        <path d="M20 18Q20 10 29 10H67Q76 10 76 19V58Q76 66 67 66H29Q20 66 20 58Z" fill="url(#emeraldBody)" stroke="#A0FFDA" strokeWidth="1.4"/>
+        <path d="M23 20Q23 13 31 13H65Q73 13 73 21V42H23Z" fill="url(#screenGlow)" opacity=".9"/>
+        <path d="M39 66V70M57 66V70M32 71H64" stroke="#B8FFE2" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M29 18Q34 14 43 15" stroke="#F0FFF8" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M45 25V39L57 32Z" fill="#E8FFF5" opacity=".9"/>
+      </> : <>
+        <path d="M13 21Q13 13 22 13H74Q83 13 83 22V57Q83 65 74 65H22Q13 65 13 57Z" fill="url(#emeraldBody)" stroke="#A0FFDA" strokeWidth="1.4"/>
+        <path d="M17 24Q17 17 25 17H71Q79 17 79 25V43H17Z" fill="url(#screenGlow)" opacity=".9"/>
+        <circle cx="62" cy="28" r="5" fill="#E8FFF5" opacity=".95"/>
+        <path d="M20 49 35 35 45 44 54 37 78 57H20Z" fill="#DFFFF1" opacity=".8"/>
+        <path d="M18 22Q22 17 31 18" stroke="#F0FFF8" strokeOpacity=".8" strokeWidth="2" strokeLinecap="round"/>
+      </>}
+    </svg>
+  }
   const renderObject = (item:Item) => {
-    const Icon = item.icon
     return <button className={'space-object ' + (item.kind==='folder'?'folder-object ':'') + (active?.id===item.id?'selected':'')} key={item.id} onClick={()=>setActive(item)} title={item.detail}>
-      <span className="object-icon">{item.kind==='folder' ? <LiveFolderIcon variant={item.id==='docs'?1:item.id==='gallery'?2:0}/> : <Icon size={25} strokeWidth={1.35}/>}</span>
+      <span className="object-icon"><GlossyObjectIcon kind={item.kind}/></span>
       <span className="object-name">{item.name}</span>
       {pinned.includes(item.id) && <Pin className="pin" size={10}/>}
     </button>
