@@ -26,3 +26,11 @@
 .folder-object .object-name{margin-top:0}
 .folder-object:hover .live-folder-art{transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 0 11px #168fff8c)}
 @media(max-width:650px){.clock-area{top:16px;left:16px;display:flex}.clock-line{gap:7px}.system-island{top:67px;left:14px}}
+
+/* Unified royal emerald glossy icon family */
+.object-icon{width:76px;height:61px;display:grid;place-items:center;color:#8bffd0}
+.glossy-object-art{width:66px;height:56px;display:block;overflow:visible;filter:drop-shadow(0 5px 5px #0006);transition:transform .2s,filter .2s}
+.space-object:hover .glossy-object-art{transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 0 11px #18d99a88)}
+.space-object.selected .glossy-object-art{filter:drop-shadow(0 0 12px #17d99a99)}
+.folder-object .object-icon{width:76px;height:61px}
+@media(max-width:650px){.object-icon,.folder-object .object-icon{width:68px;height:56px}.glossy-object-art{width:60px;height:51px}}
