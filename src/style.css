@@ -27,10 +27,11 @@
 .folder-object:hover .live-folder-art{transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 0 11px #168fff8c)}
 @media(max-width:650px){.clock-area{top:16px;left:16px;display:flex}.clock-line{gap:7px}.system-island{top:67px;left:14px}}
 
-/* Unified royal emerald glossy icon family */
-.object-icon{width:76px;height:61px;display:grid;place-items:center;color:#8bffd0}
-.glossy-object-art{width:66px;height:56px;display:block;overflow:visible;filter:drop-shadow(0 5px 5px #0006);transition:transform .2s,filter .2s}
-.space-object:hover .glossy-object-art{transform:translateY(-3px) scale(1.09);filter:drop-shadow(0 0 11px #18d99a88)}
-.space-object.selected .glossy-object-art{filter:drop-shadow(0 0 12px #17d99a99)}
-.folder-object .object-icon{width:76px;height:61px}
-@media(max-width:650px){.object-icon,.folder-object .object-icon{width:68px;height:56px}.glossy-object-art{width:60px;height:51px}}
+/* Abyss minimal outline icon family */
+.object-icon{width:58px;height:58px;display:grid;place-items:center;color:#160B24;background:#d8cde3;border-radius:14px}
+.minimal-object-art{width:48px;height:48px;display:block;overflow:visible;transition:transform .2s}
+.space-object:hover .minimal-object-art{transform:translateY(-2px) scale(1.05)}
+.space-object.selected .minimal-object-art{filter:none}
+.folder-object{min-width:68px;gap:5px}
+.folder-object .object-icon{width:58px;height:58px}
+@media(max-width:650px){.object-icon,.folder-object .object-icon{width:54px;height:54px}.minimal-object-art{width:45px;height:45px}}
