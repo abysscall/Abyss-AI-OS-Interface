@@ -28,10 +28,10 @@
 @media(max-width:650px){.clock-area{top:16px;left:16px;display:flex}.clock-line{gap:7px}.system-island{top:67px;left:14px}}
 
 /* Abyss minimal outline icon family */
-.object-icon{width:58px;height:58px;display:grid;place-items:center;color:#160B24;background:transparent;border:0;border-radius:0;box-shadow:none}
-.minimal-object-art{width:48px;height:48px;display:block;overflow:visible;transition:transform .2s}
-.space-object:hover .minimal-object-art{transform:translateY(-2px) scale(1.05)}
-.space-object.selected .minimal-object-art{filter:none}
+.object-icon{width:58px;height:58px;display:grid;place-items:center;color:#decaff;background:transparent;border:0;border-radius:0;box-shadow:none}
+.minimal-object-art{width:48px;height:48px;display:block;overflow:visible;filter:drop-shadow(0 0 4px #b58aff) drop-shadow(0 0 10px #7846d8);transition:transform .2s,filter .2s}
+.space-object:hover .minimal-object-art{transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 0 6px #d4b5ff) drop-shadow(0 0 15px #9b63ff)}
+.space-object.selected .minimal-object-art{filter:drop-shadow(0 0 7px #e2ccff) drop-shadow(0 0 18px #9b63ff)}
 .folder-object{min-width:68px;gap:5px}
 .folder-object .object-icon{width:58px;height:58px}
 @media(max-width:650px){.object-icon,.folder-object .object-icon{width:54px;height:54px}.minimal-object-art{width:45px;height:45px}}
