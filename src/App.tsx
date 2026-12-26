@@ -59,7 +59,6 @@ export default function App() {
   const renderObject = (item:Item) => {
     return <button className={'space-object ' + (item.kind==='folder'?'folder-object ':'') + (active?.id===item.id?'selected':'')} key={item.id} onClick={()=>setActive(item)} title={item.detail}>
       <span className="object-icon"><GlossyObjectIcon kind={item.kind}/></span>
-      <span className="object-name">{item.name}</span>
       {pinned.includes(item.id) && <Pin className="pin" size={10}/>}
     </button>
   }
